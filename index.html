@@ -23,32 +23,19 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     }
     h1 { margin: 0 0 1.5rem; font-size: 1.75rem; font-weight: 600; }
-    #nome {
-      font: inherit;
-      border: none;
-      border-bottom: 2px dashed #c4c8ce;
-      text-align: center;
-      width: 12ch;
-      color: #0b5cad;
-      background: transparent;
-    }
-    #nome:focus { outline: none; border-bottom-color: #0b5cad; }
+    #nome { color: #0b5cad; }
     #hora { font-size: 3.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     #data { margin-top: 0.5rem; font-size: 1.15rem; color: #57606a; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Olá, <input id="nome" type="text" placeholder="seu nome" aria-label="Seu nome">!</h1>
+    <h1>Olá, <span id="nome">João Manoel</span>!</h1>
     <div id="hora"></div>
     <div id="data"></div>
   </main>
 
   <script>
-    const nome = document.getElementById("nome");
-    nome.value = localStorage.getItem("nome") || "";
-    nome.addEventListener("input", () => localStorage.setItem("nome", nome.value));
-
     function atualizar() {
       const agora = new Date();
       document.getElementById("hora").textContent =
